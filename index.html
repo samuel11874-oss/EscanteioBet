@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escanteio Bet · Futurista</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0b1417;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            padding: 16px;
+            margin: 0;
+        }
+
+        .app {
+            max-width: 520px;
+            width: 100%;
+            background: rgba(12, 30, 35, 0.7);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border-radius: 40px;
+            padding: 28px 24px 32px;
+            box-shadow: 0 25px 50px -8px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(0, 212, 255, 0.15);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            transition: box-shadow 0.3s;
+        }
+
+        .app:hover {
+            box-shadow: 0 30px 60px -10px rgba(0, 180, 255, 0.2), 0 0 0 1px rgba(0, 212, 255, 0.3);
+        }
+
+        /* HEADER */
+        .header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #b7f0ff 0%, #00d4ff 60%, #7a4bff 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.2);
+            margin-bottom: 4px;
+        }
+
+        .header .sub {
+            color: #7d9fa3;
+            font-weight: 400;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+
+        /* GRID inputs — alinhamento perfeito */
+        .grid-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px 16px;
+            margin-bottom: 24px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .input-group label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #80b6bb;
+            margin-left: 4px;
+        }
+
+        .input-group input {
+            background: #0f262b;
+            border: 1px solid #1f4b52;
+            border-radius: 18px;
+            padding: 12px 16px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #f0fcff;
+            outline: none;
+            transition: 0.25s ease;
+            box-shadow: inset 0 2px 6px rgba(0,0,0,0.4);
+            width: 100%;
+            line-height: 1.2;
+        }
+
+        .input-group input:focus {
+            border-color: #00d4ff;
+            box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.25), inset 0 2px 6px rgba(0,0,0,0.4);
+        }
+
+        .input-group input::placeholder {
+            color: #4f7a80;
+            font-weight: 400;
+            opacity: 0.7;
+        }
+
+        /* linha do tempo */
+        .timeline-container {
+            margin: 16px 0 24px 0;
+        }
+
+        .timeline-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #6a9499;
+            padding: 0 4px;
+            margin-bottom: 6px;
+        }
+
+        .timeline-bar {
+            width: 100%;
+            height: 10px;
+            background: #122f35;
+            border-radius: 40px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.6);
+        }
+
+        .timeline-progress {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #7a4bff, #00d4ff);
+            border-radius: 40px;
+            transition: width 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+            box-shadow: 0 0 12px #00d4ff66;
+        }
+
+        .timeline-divider {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 2px;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-50%);
+        }
+
+        /* BOTÃO */
+        button {
+            width: 100%;
+            background: linear-gradient(145deg, #1b3c44, #0e2b31);
+            border: none;
+            border-radius: 60px;
+            padding: 16px 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: white;
+            letter-spacing: 0.03em;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 6px 0 #06191e, 0 8px 24px rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            margin-top: 4px;
+        }
+
+        button:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #06191e;
+        }
+
+        button:hover {
+            background: linear-gradient(145deg, #22505a, #0f343b);
+            border-color: #00d4ff;
+            box-shadow: 0 6px 0 #06191e, 0 0 30px #00d4ff33;
+        }
+
+        /* RESULTADOS */
+        .results-container {
+            margin-top: 28px;
+            display: none;
+            animation: fadeSlide 0.5s cubic-bezier(0.2, 0.9, 0.3, 1);
+        }
+
+        @keyframes fadeSlide {
+            0% { opacity: 0; transform: translateY(14px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .analysis-card {
+            background: #0d282e;
+            border-radius: 28px;
+            padding: 20px 22px;
+            border-left: 5px solid #00d4ff;
+            box-shadow: inset 0 0 0 1px #1b4a52, 0 8px 20px rgba(0,0,0,0.5);
+            margin-bottom: 20px;
+        }
+
+        .analysis-text {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #d7edf0;
+        }
+
+        .analysis-text strong {
+            color: #b3f0ff;
+            font-weight: 600;
+        }
+
+        .stats-summary {
+            display: flex;
+            gap: 14px;
+        }
+
+        .stat-box {
+            flex: 1;
+            background: #0f2b31;
+            border-radius: 24px;
+            padding: 14px 8px;
+            text-align: center;
+            border: 1px solid #1d515a;
+            box-shadow: inset 0 2px 6px rgba(0,0,0,0.4);
+            backdrop-filter: blur(2px);
+        }
+
+        .stat-box .value {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #00ff88;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .stat-box .value.low {
+            color: #ffb347;
+        }
+
+        .stat-box .label {
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #7fafb5;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        /* pequenos ajustes */
+        .input-group input[type="number"] {
+            -moz-appearance: textfield;
+        }
+        .input-group input[type="number"]::-webkit-outer-spin-button,
+        .input-group input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+        }
+
+        /* responsivo */
+        @media (max-width: 430px) {
+            .app { padding: 20px 16px; }
+            .header h1 { font-size: 1.7rem; }
+            .grid-inputs { gap: 10px; }
+            .stat-box .value { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app">
+    <div class="header">
+        <h1>⚡ Escanteio Bet</h1>
+        <div class="sub">Motor de análise · projeção inteligente</div>
+    </div>
+
+    <div class="grid-inputs">
+        <div class="input-group">
+            <label for="minutos">⏱ Minuto</label>
+            <input type="number" id="minutos" min="1" max="90" placeholder="Ex: 65" oninput="atualizarBarraTempo()">
+        </div>
+        <div class="input-group">
+            <label for="escanteios">🔄 Escanteios</label>
+            <input type="number" id="escanteios" min="0" placeholder="Ex: 8">
+        </div>
+        <div class="input-group">
+            <label for="golsCasa">🏠 Gols Casa</label>
+            <input type="number" id="golsCasa" min="0" placeholder="0">
+        </div>
+        <div class="input-group">
+            <label for="golsFora">✈️ Gols Fora</label>
+            <input type="number" id="golsFora" min="0" placeholder="0">
+        </div>
+        <div class="input-group">
+            <label for="atkCasa">⚔️ Ataq. Casa</label>
+            <input type="number" id="atkCasa" min="0" placeholder="Ex: 45">
+        </div>
+        <div class="input-group">
+            <label for="atkFora">⚔️ Ataq. Fora</label>
+            <input type="number" id="atkFora" min="0" placeholder="Ex: 32">
+        </div>
+    </div>
+
+    <div class="timeline-container">
+        <div class="timeline-labels">
+            <span>1'</span>
+            <span>HT 45'</span>
+            <span>FT 90'</span>
+        </div>
+        <div class="timeline-bar">
+            <div class="timeline-divider"></div>
+            <div id="progressBar" class="timeline-progress" style="width:0%;"></div>
+        </div>
+    </div>
+
+    <button onclick="calcularAnalise()">📊 Analisar partida</button>
+
+    <div id="resultsContainer" class="results-container">
+        <div class="analysis-card">
+            <p id="analysisText" class="analysis-text"></p>
+        </div>
+        <div class="stats-summary">
+            <div class="stat-box">
+                <div id="suggestedValue" class="value">+1.5</div>
+                <div id="suggestedLabel" class="label">Linha</div>
+            </div>
+            <div class="stat-box">
+                <div id="probabilityValue" class="value">85%</div>
+                <div class="label">Probabilidade</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function atualizarBarraTempo() {
+        const minInput = document.getElementById('minutos');
+        let min = parseInt(minInput.value) || 0;
+        min = Math.min(Math.max(min, 0), 90);
+        const progress = (min / 90) * 100;
+        document.getElementById('progressBar').style.width = progress + '%';
+    }
+
+    function calcularAnalise() {
+        // captura e sanitiza
+        const min = Math.min(Math.max(parseInt(document.getElementById('minutos').value) || 0, 1), 90);
+        const cantos = parseInt(document.getElementById('escanteios').value) || 0;
+        const gc = parseInt(document.getElementById('golsCasa').value) || 0;
+        const gf = parseInt(document.getElementById('golsFora').value) || 0;
+        const ac = parseInt(document.getElementById('atkCasa').value) || 0;
+        const af = parseInt(document.getElementById('atkFora').value) || 0;
+
+        if (min <= 0 || min > 90) {
+            alert("Insira um minuto entre 1 e 90.");
+            return;
+        }
+
+        // APM
+        const apmCasa = ac / min;
+        const apmFora = af / min;
+        const apmTotal = (ac + af) / min;
+
+        // EPM
+        const epmAtual = cantos / min;
+
+        // tempo alvo
+        let tempoAlvo, tempoRestante, sufixoMercado;
+        if (min <= 45) {
+            tempoAlvo = 45;
+            tempoRestante = 45 - min;
+            sufixoMercado = "1º Tempo";
+        } else {
+            tempoAlvo = 90;
+            tempoRestante = 90 - min;
+            sufixoMercado = "Final";
+        }
+        if (tempoRestante <= 0) tempoRestante = 1;
+
+        // fator contexto
+        let fatorUrgencia = 1.0;
+        let contextoTexto = "";
+
+        if (min <= 45) {
+            if (gc === 0 && gf === 0 && apmTotal > 1.2) {
+                fatorUrgencia = 1.2;
+                contextoTexto = "Jogo equilibrado e acelerado no 1º tempo. Ambos buscam abrir placar.";
+            } else if ((gc > gf && apmFora > apmCasa) || (gf > gc && apmCasa > apmFora)) {
+                fatorUrgencia = 1.35;
+                contextoTexto = "Time em desvantagem pressiona forte antes do intervalo.";
+            } else {
+                contextoTexto = "Ritmo padrão para fechamento do primeiro tempo.";
+            }
+        } else {
+            if ((gc < gf && apmCasa > 1.1) || (gf < gc && apmFora > 1.1)) {
+                fatorUrgencia = 1.5;
+                contextoTexto = "Pressão total! Time em desvantagem força jogadas pelas laterais.";
+            } else if (gc === gf && min > 75 && apmTotal > 1.3) {
+                fatorUrgencia = 1.3;
+                contextoTexto = "Empate tenso na reta final. Volume ofensivo alto.";
+            } else {
+                contextoTexto = "Ritmo previsível. Tendência mantida pelo volume ofensivo.";
+            }
+        }
+
+        // projeção
+        const projecaoBase = epmAtual * tempoRestante;
+        const projecaoAtaques = (apmTotal * 0.12) * tempoRestante;
+        let cantosProjetados = ((projecaoBase * 0.6) + (projecaoAtaques * 0.4)) * fatorUrgencia;
+
+        // probabilidade
+        let probabilidade = 50 + (apmTotal * 15) + (fatorUrgencia * 10);
+        if (epmAtual > 0.18) probabilidade += 10;
+        if (tempoRestante < 7) {
+            probabilidade -= (7 - tempoRestante) * 3;
+        }
+        probabilidade = Math.min(Math.max(Math.round(probabilidade), 35), 94);
+
+        // linha sugerida
+        let quantidadeSugerida = 0;
+        if (cantosProjetados >= 1.5) {
+            quantidadeSugerida = Math.floor(cantosProjetados);
+        } else if (cantosProjetados > 0.4) {
+            quantidadeSugerida = 1;
+        }
+
+        const displayCantos = quantidadeSugerida > 0 ? `+${quantidadeSugerida}` : "Manter Fora";
+        const displayLabel = quantidadeSugerida > 0 ? `Cantos ${sufixoMercado}` : "Sem Padrão";
+
+        document.getElementById('suggestedValue').innerText = displayCantos;
+        document.getElementById('suggestedLabel').innerText = displayLabel;
+        document.getElementById('probabilityValue').innerText = `${probabilidade}%`;
+
+        const probElement = document.getElementById('probabilityValue');
+        if (probabilidade >= 75) {
+            probElement.className = "value";
+        } else {
+            probElement.className = "value low";
+        }
+
+        // texto técnico
+        document.getElementById('analysisText').innerHTML = `
+            <strong>🧠 Análise:</strong> ${contextoTexto}<br><br>
+            APM combinado: <strong>${apmTotal.toFixed(2)}</strong> ataques/min.<br>
+            Projeção: <strong>${(cantos + cantosProjetados).toFixed(1)}</strong> cantos totais ao fim do período.
+        `;
+
+        document.getElementById('resultsContainer').style.display = "block";
+    }
+
+    // inicialização opcional para barra
+    window.addEventListener('load', function() {
+        atualizarBarraTempo();
+    });
+</script>
+
+</body>
+</html>
